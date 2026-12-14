@@ -180,7 +180,7 @@
           </article>
           <article class="tip-card">
             <h3>节假日策略</h3>
-            <p>当前内置的是 2026 年国务院办公厅放假调休数据。后续如果接自动更新，只需要替换 holidayService 的数据来源。</p>
+            <p>已内置国务院办公厅公布的 {{ holidayYears }} 年放假调休安排。</p>
           </article>
         </aside>
       </section>
@@ -215,6 +215,7 @@
 <script setup>
 import { computed, defineAsyncComponent, onBeforeUnmount, ref, shallowRef, watch } from 'vue'
 import dayjs from 'dayjs'
+import { holidayRegistry } from '../data/holidays'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import DefaultLayout from '../layouts/DefaultLayout.vue'
 import AccountPanel from '../components/AccountPanel.vue'
@@ -235,6 +236,7 @@ import { downloadRecordsExcel, parseRecordsFile } from '../services/recordTransf
 import { loadLegacyStore, removeLegacyStore } from '../services/storage'
 
 const StatsCharts = defineAsyncComponent(() => import('../components/StatsCharts.vue'))
+const holidayYears = Object.keys(holidayRegistry).join('、')
 
 const store = useOvertimeStore()
 const auth = useAuthStore()
